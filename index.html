@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Scorecard</title>
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/card.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-text">IPO Scorecard</span>
+        <span class="logo-tag">LIVE</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link">IPO</a>
+      <a href="#" class="nav-link">Markets</a>
+      <a href="#" class="nav-link active">Scorecard</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-label">LIVE DATA</div>
+      <h1 class="hero-title">IPO Scorecard</h1>
+      <p class="hero-sub">
+        Every upcoming IPO scored out of 10. Know which ones to apply for —
+        before the market decides for you.
+      </p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="filter-wrap">
+        <label class="filter-label">Exchange</label>
+        <select class="filter-select" id="exchange-filter">
+          <option value="all">All Exchanges</option>
+          <option value="NASDAQ">NASDAQ</option>
+          <option value="NYSE">NYSE</option>
+        </select>
+      </div>
+      <div class="filter-wrap">
+        <label class="filter-label">Sort By</label>
+        <select class="filter-select" id="sort-filter">
+          <option value="score">Highest Score</option>
+          <option value="date">IPO Date</option>
+          <option value="size">Deal Size</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-refresh" id="refresh-btn" onclick="loadScorecard()">
+      Refresh Data
+    </button>
+  </div>
+
+  <div class="summary-row" id="summary-row" style="display:none">
+    <div class="summary-box">
+      <div class="summary-num" id="sum-total">0</div>
+      <div class="summary-label">Total IPOs</div>
+    </div>
+    <div class="summary-box apply-box">
+      <div class="summary-num" id="sum-apply">0</div>
+      <div class="summary-label">Apply</div>
+    </div>
+    <div class="summary-box caution-box">
+      <div class="summary-num" id="sum-caution">0</div>
+      <div class="summary-label">Caution</div>
+    </div>
+    <div class="summary-box skip-box">
+      <div class="summary-num" id="sum-skip">0</div>
+      <div class="summary-label">Skip</div>
+    </div>
+  </div>
+
+  <div class="status-wrap" id="status-wrap">
+    <p class="status-text" id="status-text">Fetching live IPO data...</p>
+  </div>
+
+  <div class="card-grid" id="card-grid"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ipoFetcher.js"></script>
+  <script src="js/scorer.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

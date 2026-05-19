@@ -1,0 +1,205 @@
+/* card.css — IPO Scorecard card styles */
+
+/* ---- Card container ---- */
+.ipo-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e0ddd8;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s;
+}
+
+.ipo-card:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+/* ---- Card header bar (colored by verdict) ---- */
+.card-bar {
+  height: 4px;
+  width: 100%;
+}
+.bar-apply   { background: #16a34a; }
+.bar-caution { background: #d97706; }
+.bar-skip    { background: #dc2626; }
+
+/* ---- Card top section ---- */
+.card-head {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #f2f0ec;
+}
+
+.card-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.company-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #1c1c1c;
+  flex: 1;
+  padding-right: 10px;
+  line-height: 1.3;
+}
+
+.exch-date {
+  font-size: 11px;
+  color: #999;
+  white-space: nowrap;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* ---- Symbol tag ---- */
+.sym-tag {
+  display: inline-block;
+  background: #1c1c1c;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* ---- Data grid inside card ---- */
+.card-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 0;
+}
+
+.data-item {
+  font-size: 12px;
+  color: #666;
+  padding: 3px 0;
+}
+
+.data-item strong {
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+/* ---- Verdict section ---- */
+.card-verdict {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #f2f0ec;
+}
+
+/* ---- Score ring ---- */
+.score-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid #e0ddd8;
+}
+
+.score-ring.ring-high   { border-color: #16a34a; }
+.score-ring.ring-medium { border-color: #d97706; }
+.score-ring.ring-low    { border-color: #dc2626; }
+
+.score-main {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1c1c1c;
+  line-height: 1;
+}
+
+.score-ring.ring-high   .score-main { color: #16a34a; }
+.score-ring.ring-medium .score-main { color: #d97706; }
+.score-ring.ring-low    .score-main { color: #dc2626; }
+
+.score-out {
+  font-size: 10px;
+  color: #aaa;
+}
+
+/* ---- Verdict text ---- */
+.verdict-wrap { flex: 1; }
+
+.verdict-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  letter-spacing: 0.3px;
+}
+
+.tag-apply   { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.tag-caution { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.tag-skip    { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.verdict-reason {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ---- Score breakdown bars ---- */
+.card-breakdown {
+  padding: 12px 16px;
+  background: #faf9f7;
+}
+
+.breakdown-heading {
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.bar-row:last-child { margin-bottom: 0; }
+
+.bar-name {
+  font-size: 11px;
+  color: #666;
+  width: 78px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  height: 5px;
+  background: #e8e6e2;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #e05c00;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.bar-score {
+  font-size: 11px;
+  font-weight: bold;
+  color: #444;
+  width: 24px;
+  text-align: right;
+}
